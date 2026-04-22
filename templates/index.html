@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PSX Anomaly Detector | Tactical Intelligence</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Tactical Anomaly Detector</h1>
+            <p class="subtitle">Advanced algorithmic scanning for Pakistan Stock Exchange anomalies.</p>
+        </header>
+
+        <div class="card" style="margin-bottom: 2rem;">
+            <h2>Live Market Scan</h2>
+            <p class="subtitle" style="margin-bottom: 1.5rem;">Select a symbol to fetch latest data and analyze in real-time.</p>
+            
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; margin-bottom: 2rem;">
+                {% for sym in popular_symbols %}
+                <a href="/scan/{{ sym }}" class="btn" style="margin-top: 0; padding: 0.5rem 1.5rem; background: rgba(56, 189, 248, 0.1); border: 1px solid var(--glass-border); text-decoration: none;">{{ sym }}</a>
+                {% endfor %}
+            </div>
+
+            <div style="display: flex; gap: 0.5rem; max-width: 400px; margin: 0 auto;">
+                <input type="text" id="symbolSearch" placeholder="Enter Ticker (e.g. LUCK)" style="flex: 1; padding: 0.75rem; border-radius: 0.75rem; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); color: white;">
+                <button onclick="const s = document.getElementById('symbolSearch').value; if(s) window.location.href='/scan/'+s;" class="btn" style="margin-top: 0;">Scan</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <form action="/upload" method="post" enctype="multipart/form-data">
+                <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+                    <div class="upload-icon">📁</div>
+                    <h2>Upload Manual CSV</h2>
+                    <p class="subtitle">Drag & drop your custom PSX CSV file or click to browse</p>
+                    <input type="file" name="file" id="fileInput" onchange="this.form.submit()">
+                </div>
+            </form>
+            
+            {% with messages = get_flashed_messages() %}
+              {% if messages %}
+                <div style="margin-top: 1rem; color: #ef4444; text-align: center;">
+                  {% for message in messages %}
+                    <p>{{ message }}</p>
+                  {% endfor %}
+                </div>
+              {% endif %}
+            {% endwith %}
+        </div>
+
+        <section style="margin-top: 4rem; text-align: center;">
+            <p class="subtitle">System checks for Volume Spikes, Price Displacement, and Range Expansion.</p>
+        </section>
+    </div>
+</body>
+</html>

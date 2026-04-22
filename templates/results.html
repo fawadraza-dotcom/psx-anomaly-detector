@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Results | PSX Anomaly Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container" style="max-width: 1200px;">
+        <header>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div style="text-align: left;">
+                    <h1>Analysis Results 
+                        {% if live %}<span class="badge badge-high" style="font-size: 0.9rem; vertical-align: middle; margin-left: 1rem;">LIVE: {{ symbol }}</span>{% endif %}
+                    </h1>
+                    <p class="subtitle">Scanned symbols ranked by anomaly conviction.</p>
+                </div>
+                <a href="/" class="btn" style="text-decoration: none;">New Analysis</a>
+            </div>
+        </header>
+
+        <div class="card" style="padding: 1rem;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Symbol</th>
+                        <th>Score</th>
+                        <th>Classification</th>
+                        <th>In-Depth Analysis</th>
+                        <th>Metrics</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for signal in results %}
+                    <tr>
+                        <td><strong style="font-size: 1.1rem;">{{ signal.symbol }}</strong><br><small style="color: var(--text-secondary);">{{ signal.date }}</small></td>
+                        <td><span class="score-text">{{ signal.score }}</span></td>
+                        <td>
+                            <span class="badge 
+                                {% if signal.classification == 'High Conviction' %}badge-high
+                                {% elif signal.classification == 'Watchlist' %}badge-watchlist
+                                {% elif signal.classification == 'Low Score' %}badge-low
+                                {% else %}badge-ignore{% endif %}">
+                                {{ signal.classification }}
+                            </span>
+                        </td>
+                        <td>
+                            <div class="rationale-text" style="font-weight: 600; color: var(--accent-color); margin-bottom: 0.5rem;">{{ signal.rationale }}</div>
+                            <div class="summary-box" style="font-size: 0.85rem; line-height: 1.4; color: var(--text-primary); background: rgba(255,255,255,0.03); padding: 0.75rem; border-radius: 0.5rem; border-left: 3px solid var(--accent-color);">
+                                {{ signal.summary }}
+                            </div>
+                        </td>
+                        <td style="font-size: 0.8rem; color: var(--text-secondary);">
+                            V: {{ signal.metrics['Volume Spike'] }} | 
+                            P: {{ signal.metrics['Price Displacement'] }} | 
+                            R: {{ signal.metrics['Range Expansion'] }} <br>
+                            RSI: {{ signal.metrics['RSI'] }} <br>
+                            MA20: {{ signal.metrics['MA20'] }}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        <div style="margin-top: 3rem; padding: 1.5rem; background: rgba(239, 68, 68, 0.05); border: 1px solid rgba(239, 68, 68, 0.1); border-radius: 1rem; text-align: center;">
+            <p style="font-size: 0.8rem; color: var(--danger); opacity: 0.8;">
+                <strong>DISCLAIMER:</strong> This analysis is AI-generated for informational purposes only. It is NOT financial advice. Investing in the Pakistan Stock Exchange involves risk. Always consult with a certified financial advisor before making any investment decisions.
+            </p>
+        </div>
+    </div>
+</body>
+</html>
